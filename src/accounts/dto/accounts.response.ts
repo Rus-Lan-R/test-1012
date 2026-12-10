@@ -11,4 +11,10 @@ export class AccountsResponse {
 
   @Field(() => [TransactionResponse])
   transactions!: TransactionResponse[];
+
+  @Field(() => String)
+  balance!: string;
+
+  @Field(() => String)
+  available!: string;
 }
