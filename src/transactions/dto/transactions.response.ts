@@ -1,6 +1,7 @@
 import {
   Field,
   GraphQLISODateTime,
+  Int,
   ObjectType,
   registerEnumType,
 } from '@nestjs/graphql';
@@ -12,6 +13,9 @@ registerEnumType(TransactionStatus, {
 
 @ObjectType()
 export class TransactionResponse {
+  @Field(() => Int)
+  id!: number;
+
   @Field(() => TransactionStatus)
   status!: TransactionStatus;
 

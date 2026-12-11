@@ -24,6 +24,7 @@ model Account {
   incoming Transaction[] @relation("to")
 
   @@map("accounts")
+  @@index([userId])
 }
 
 model Transaction {
@@ -40,6 +41,12 @@ model Transaction {
   children      Transaction[]     @relation("parent")
 
   @@map("transactions")
+  @@index([accountFromId, status])
+  @@index([accountToId, status])
+  @@index([parentId, status])
+
+  @@index([accountFromId, createdAt, id])
+  @@index([accountToId, createdAt, id])
 }
 
 enum TransactionStatus {
@@ -49,3 +56,5 @@ enum TransactionStatus {
 
   @@map("transaction_status")
 }
+
+

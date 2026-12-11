@@ -9,8 +9,8 @@ export class AccountsResponse {
   @Field(() => String)
   currency!: string;
 
-  @Field(() => [TransactionResponse])
-  transactions!: TransactionResponse[];
+  @Field(() => [TransactionResponse], { nullable: false })
+  transactions?: TransactionResponse[];
 
   @Field(() => String)
   balance!: string;
