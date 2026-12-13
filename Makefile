@@ -19,6 +19,9 @@ down: docker.down
 up: docker.up
 
 
+logs: docker.logs
+
+
 
 
 ###################
@@ -26,12 +29,13 @@ up: docker.up
 ###################
 
 # Stop Docker Compose environment and remove all related containers.
+# Database volumes and built images are preserved.
 #
 # Usage:
 #	make docker.down
 
 docker.down:
-	-docker compose down --rmi=local -v
+	docker compose down
 
 
 # Run Docker Compose environment.
@@ -40,9 +44,9 @@ docker.down:
 #	make docker.up [( [background=no]
 #	                | background=yes [log=(no|yes)] )]
 
-docker.up: docker.down
+docker.up:
 	docker compose up --build \
-		$(if $(call eq,$(background),yes),-d,--abort-on-container-exit)
+		$(if $(call eq,$(background),yes),-d,)
 ifeq ($(background),yes)
 ifeq ($(log),yes)
 	docker compose logs -f
@@ -52,9 +56,20 @@ endif
 
 
 
+# Follow Docker Compose logs.
+#
+# Usage:
+#	make docker.logs
+
+docker.logs:
+	docker compose logs -f
+
+
+
+
 ##################
 # .PHONY section #
 ##################
 
-.PHONY: down up \
-        docker.down docker.up
+.PHONY: down up logs \
+        docker.down docker.up docker.logs
